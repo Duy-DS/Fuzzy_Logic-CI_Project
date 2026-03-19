@@ -72,6 +72,40 @@ class TrafficFuzzyController:
         # Trả về kết quả làm tròn 1 chữ số thập phân
         return round(self.traffic_sim.output['green_duration'], 1)
 
+    def visualize(self):
+        """
+        Hàm dùng để vẽ đồ thị và lưu thành file ảnh chất lượng cao.
+        """
+        import matplotlib.pyplot as plt
+        import os #thư viện kiểm tra folder đã tồn tại chưa
+
+        # TỰ ĐỘNG TẠO THƯ MỤC 'Graph' NẾU CHƯA CÓ
+        if not os.path.exists("Graph"):
+            os.makedirs("Graph")
+            print("Đã tạo thư mục mới tên là 'Graph'.")
+
+        # 1. Vẽ đồ thị cho biến Arrival
+        self.arrival.view()
+        plt.title("Hàm liên thuộc: Số lượng xe tới (Arrival)")
+        plt.tight_layout()
+        plt.savefig("Graph/fig_arrival_mf.png", dpi=300) # Lưu ảnh nét 300dpi
+        
+        # 2. Vẽ đồ thị cho biến Queue
+        self.queue.view()
+        plt.title("Hàm liên thuộc: Chiều dài hàng đợi (Queue)")
+        plt.tight_layout()
+        plt.savefig("Graph/fig_queue_mf.png", dpi=300)
+
+        # 3. Vẽ đồ thị cho biến Green Duration
+        self.green_duration.view()
+        plt.title("Hàm liên thuộc: Thời gian đèn xanh (Green Duration)")
+        plt.tight_layout()
+        plt.savefig("Graph/fig_green_duration_mf.png", dpi=300)
+
+        # Hiển thị tất cả các cửa sổ đồ thị lên màn hình
+        print("Đã lưu 3 file ảnh (fig_arrival_mf.png, fig_queue_mf.png, fig_green_duration_mf.png) vào thư mục dự án!")
+        plt.show()
+
 # --- KHU VỰC TEST THỬ CODE (Chỉ chạy khi em chạy trực tiếp file này) ---
 if __name__ == "__main__":
     # Khởi tạo bộ điều khiển
@@ -88,3 +122,6 @@ if __name__ == "__main__":
     # Kịch bản test 3: Kẹt xe cả 2 hướng (Arrival 75 xe, Queue 42 xe)
     # Kỳ vọng: Trả về mức Trung bình (M) vì phải chia sẻ thời gian cho hướng cắt ngang [cite: 233]
     print("Test 3 (Kẹt cứng ngã tư):", fuzzy_ai.compute(75, 42), "giây")
+
+    # Gọi hàm vẽ đồ thị
+    fuzzy_ai.visualize()

@@ -10,9 +10,7 @@ __pycache__/
 
 # 3. Du lieu
 # Chan tat ca cac file ben trong cac tang du lieu de tranh lam phinh to repo
-data/bronze/*
-data/silver/*
-data/gold/*
+Graph/*
 *.csv
 *.json
 *.parquet
@@ -43,3 +41,12 @@ virtual_enviroment.txt
 
 *.pdf
 *.docx
+
+# chặn tất cả file từ thư mục Article
+Article/* 
+
+#Chăn tất cả file từ thư mục Thesis
+Thesis/*
+
+queue_out.xml
+tripinfo_out.xml

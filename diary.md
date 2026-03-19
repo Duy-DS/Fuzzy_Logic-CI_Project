@@ -17,3 +17,9 @@
 - test_traci, 
 - tạo file diary để viết nhật ký, 
 - viết demo file fuzzy_controller.py của thành viên 2.
+
+## 19/3
+- Thêm hàm vẽ biểu đồ cho file fuzzy_controller.py
+- Thiết kế file cross.net.xml: Sử dụng phần netedit để thiết kế Sa bàn ngã tư
+- Thiết kế file scenario_5.rou.xml: Thiết kế lưu lượng cho kịch bản số 5, đây là mẫu cho các kịch bản khác
+- Thiết kế file run_scenario_5.sumocfg: file này đóng gói sa bàn và kịch bản lưu lượng để chạy nghiệm thu trên SUMO
