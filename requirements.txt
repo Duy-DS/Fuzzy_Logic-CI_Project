@@ -1,0 +1,10 @@
+traci 
+sumolib
+ipykernel
+scikit-fuzzy
+numpy
+matplotlib
+scipy
+networkx
+traci
+pandas
