@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-03-19T14:05:15.958280+07:00 by Eclipse SUMO netedit 1.26.0
+<neteditConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="D:\SUMO\fuzzy\ngatu.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="D:\SUMO\fuzzy\ngatu.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.avoid-overlap value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+        <lefthand value="0"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+        <junctions.limit-turn-speed value="5.50"/>
+        <rectangular-lane-cut value="0"/>
+    </junctions>
+
+    <pedestrian>
+        <walkingareas value="0"/>
+    </pedestrian>
+
+</neteditConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" avoidOverlap="0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,0.00" convBoundary="-163.93,-66.20,194.03,78.65" origBoundary="-10000000000.00,-10000000000.00,10000000000.00,10000000000.00" projParameter="!"/>
+
+    <edge id=":clusterJ5_J7_J8_0" function="internal">
+        <lane id=":clusterJ5_J7_J8_0_0" index="0" speed="6.58" length="9.17" shape="24.55,18.55 22.10,18.90 20.34,19.97 19.27,21.76 18.88,24.27"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_1" function="internal">
+        <lane id=":clusterJ5_J7_J8_1_0" index="0" speed="13.89" length="21.19" shape="24.55,18.55 3.38,18.52"/>
+        <lane id=":clusterJ5_J7_J8_1_1" index="1" speed="13.89" length="21.19" shape="24.56,15.35 3.37,15.32"/>
+        <lane id=":clusterJ5_J7_J8_1_2" index="2" speed="13.89" length="21.19" shape="24.58,12.15 3.36,12.12"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_4" function="internal">
+        <lane id=":clusterJ5_J7_J8_4_0" index="0" speed="9.92" length="4.23" shape="24.58,12.15 20.41,11.41"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_18" function="internal">
+        <lane id=":clusterJ5_J7_J8_18_0" index="0" speed="9.92" length="18.25" shape="20.41,11.41 19.08,11.17 15.18,8.29 12.87,3.50 12.16,-3.19"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_5" function="internal">
+        <lane id=":clusterJ5_J7_J8_5_0" index="0" speed="6.63" length="9.45" shape="18.56,-3.12 18.91,-0.67 20.04,1.09 21.94,2.15 24.62,2.51"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_6" function="internal">
+        <lane id=":clusterJ5_J7_J8_6_0" index="0" speed="13.89" length="27.39" shape="18.56,-3.12 18.88,24.27"/>
+        <lane id=":clusterJ5_J7_J8_6_1" index="1" speed="13.89" length="27.39" shape="15.36,-3.16 15.68,24.23"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_8" function="internal">
+        <lane id=":clusterJ5_J7_J8_8_0" index="0" speed="9.89" length="5.34" shape="15.36,-3.16 14.71,2.14"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_19" function="internal">
+        <lane id=":clusterJ5_J7_J8_19_0" index="0" speed="9.89" length="16.64" shape="14.71,2.14 14.55,3.51 12.28,8.28 8.55,11.15 3.36,12.12"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_9" function="internal">
+        <lane id=":clusterJ5_J7_J8_9_0" index="0" speed="6.59" length="9.17" shape="3.32,2.55 5.76,2.18 7.52,1.09 8.58,-0.71 8.96,-3.22"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_10" function="internal">
+        <lane id=":clusterJ5_J7_J8_10_0" index="0" speed="13.89" length="21.27" shape="3.32,2.55 24.62,2.51"/>
+        <lane id=":clusterJ5_J7_J8_10_1" index="1" speed="13.89" length="21.27" shape="3.33,5.75 24.61,5.71"/>
+        <lane id=":clusterJ5_J7_J8_10_2" index="2" speed="13.89" length="21.27" shape="3.34,8.95 24.59,8.91"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_13" function="internal">
+        <lane id=":clusterJ5_J7_J8_13_0" index="0" speed="9.86" length="4.09" shape="3.34,8.95 7.37,9.64"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_20" function="internal">
+        <lane id=":clusterJ5_J7_J8_20_0" index="0" speed="9.86" length="18.33" shape="7.37,9.64 8.83,9.89 12.71,12.74 15.00,17.52 15.68,24.23"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_14" function="internal">
+        <lane id=":clusterJ5_J7_J8_14_0" index="0" speed="6.56" length="9.32" shape="9.28,24.13 8.94,21.66 7.85,19.91 6.00,18.86 3.38,18.52"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_15" function="internal">
+        <lane id=":clusterJ5_J7_J8_15_0" index="0" speed="13.89" length="27.36" shape="9.28,24.13 8.96,-3.22"/>
+        <lane id=":clusterJ5_J7_J8_15_1" index="1" speed="13.89" length="27.36" shape="12.48,24.18 12.16,-3.19"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_17" function="internal">
+        <lane id=":clusterJ5_J7_J8_17_0" index="0" speed="9.89" length="5.16" shape="12.48,24.18 13.13,19.06"/>
+    </edge>
+    <edge id=":clusterJ5_J7_J8_21" function="internal">
+        <lane id=":clusterJ5_J7_J8_21_0" index="0" speed="9.89" length="16.90" shape="13.13,19.06 13.33,17.48 15.63,12.70 19.38,9.85 24.59,8.91"/>
+    </edge>
+
+    <edge id="edge_L1_in" from="J0" to="clusterJ5_J7_J8" priority="-1" length="169.45" shape="-163.93,11.18 18.84,10.49">
+        <lane id="edge_L1_in_0" index="0" speed="13.89" length="169.45" shape="-163.96,3.18 3.32,2.55"/>
+        <lane id="edge_L1_in_1" index="1" speed="13.89" length="169.45" shape="-163.95,6.38 3.33,5.75"/>
+        <lane id="edge_L1_in_2" index="2" speed="13.89" length="169.45" shape="-163.94,9.58 3.34,8.95"/>
+    </edge>
+    <edge id="edge_L1_out" from="clusterJ5_J7_J8" to="J1" priority="-1" shape="18.84,10.49 194.03,11.25">
+        <lane id="edge_L1_out_0" index="0" speed="13.89" length="169.45" shape="24.62,2.51 194.06,3.25"/>
+        <lane id="edge_L1_out_1" index="1" speed="13.89" length="169.45" shape="24.61,5.71 194.05,6.45"/>
+        <lane id="edge_L1_out_2" index="2" speed="13.89" length="169.45" shape="24.59,8.91 194.04,9.65"/>
+    </edge>
+    <edge id="edge_L2_in" from="J1" to="clusterJ5_J7_J8" priority="-1" shape="194.03,11.25 10.48,10.49">
+        <lane id="edge_L2_in_0" index="0" speed="13.89" length="169.45" shape="194.00,19.25 24.55,18.55"/>
+        <lane id="edge_L2_in_1" index="1" speed="13.89" length="169.45" shape="194.01,16.05 24.56,15.35"/>
+        <lane id="edge_L2_in_2" index="2" speed="13.89" length="169.45" shape="194.02,12.85 24.58,12.15"/>
+    </edge>
+    <edge id="edge_L2_out" from="clusterJ5_J7_J8" to="J0" priority="-1" length="169.45" shape="10.48,10.49 -163.93,11.18">
+        <lane id="edge_L2_out_0" index="0" speed="13.89" length="169.45" shape="3.38,18.52 -163.90,19.18"/>
+        <lane id="edge_L2_out_1" index="1" speed="13.89" length="169.45" shape="3.37,15.32 -163.91,15.98"/>
+        <lane id="edge_L2_out_2" index="2" speed="13.89" length="169.45" shape="3.36,12.12 -163.92,12.78"/>
+    </edge>
+    <edge id="edge_L3_in" from="J9" to="clusterJ5_J7_J8" priority="-1" length="63.03">
+        <lane id="edge_L3_in_0" index="0" speed="13.89" length="63.03" shape="8.43,78.58 9.28,24.13"/>
+        <lane id="edge_L3_in_1" index="1" speed="13.89" length="63.03" shape="11.63,78.63 12.48,24.18"/>
+    </edge>
+    <edge id="edge_L3_out" from="clusterJ5_J7_J8" to="J6" priority="-1" shape="13.71,1.24 14.43,-66.20">
+        <lane id="edge_L3_out_0" index="0" speed="13.89" length="63.03" shape="8.96,-3.22 9.63,-66.25"/>
+        <lane id="edge_L3_out_1" index="1" speed="13.89" length="63.03" shape="12.16,-3.19 12.83,-66.22"/>
+    </edge>
+    <edge id="edge_L4_in" from="J6" to="clusterJ5_J7_J8" priority="-1" shape="14.43,-66.20 13.71,1.24">
+        <lane id="edge_L4_in_0" index="0" speed="13.89" length="63.03" shape="19.23,-66.15 18.56,-3.12"/>
+        <lane id="edge_L4_in_1" index="1" speed="13.89" length="63.03" shape="16.03,-66.18 15.36,-3.16"/>
+    </edge>
+    <edge id="edge_L4_out" from="clusterJ5_J7_J8" to="J9" priority="-1" length="63.03">
+        <lane id="edge_L4_out_0" index="0" speed="13.89" length="63.03" shape="18.88,24.27 18.03,78.72"/>
+        <lane id="edge_L4_out_1" index="1" speed="13.89" length="63.03" shape="15.68,24.23 14.83,78.67"/>
+    </edge>
+
+    <tlLogic id="clusterJ5_J7_J8" type="static" programID="0" offset="0">
+        <phase duration="42" state="GGGGgrrrrGGGGgrrrr"/>
+        <phase duration="3"  state="yyyyyrrrryyyyyrrrr"/>
+        <phase duration="42" state="rrrrrGGGgrrrrrGGGg"/>
+        <phase duration="3"  state="rrrrryyyyrrrrryyyy"/>
+    </tlLogic>
+
+    <junction id="J0" type="dead_end" x="-163.93" y="11.18" incLanes="edge_L2_out_0 edge_L2_out_1 edge_L2_out_2" intLanes="" shape="-163.93,11.18 -163.97,1.58 -163.89,20.78"/>
+    <junction id="J1" type="dead_end" x="194.03" y="11.25" incLanes="edge_L1_out_0 edge_L1_out_1 edge_L1_out_2" intLanes="" shape="194.03,11.25 193.99,20.85 194.07,1.65"/>
+    <junction id="J6" type="dead_end" x="14.43" y="-66.20" incLanes="edge_L3_out_0 edge_L3_out_1" intLanes="" shape="14.43,-66.20 8.03,-66.27 14.43,-66.20"/>
+    <junction id="J9" type="dead_end" x="13.23" y="78.65" incLanes="edge_L4_out_0 edge_L4_out_1" intLanes="" shape="13.23,78.65 19.63,78.75 13.23,78.65"/>
+    <junction id="clusterJ5_J7_J8" type="traffic_light" x="14.34" y="7.41" incLanes="edge_L2_in_0 edge_L2_in_1 edge_L2_in_2 edge_L4_in_0 edge_L4_in_1 edge_L1_in_0 edge_L1_in_1 edge_L1_in_2 edge_L3_in_0 edge_L3_in_1" intLanes=":clusterJ5_J7_J8_0_0 :clusterJ5_J7_J8_1_0 :clusterJ5_J7_J8_1_1 :clusterJ5_J7_J8_1_2 :clusterJ5_J7_J8_18_0 :clusterJ5_J7_J8_5_0 :clusterJ5_J7_J8_6_0 :clusterJ5_J7_J8_6_1 :clusterJ5_J7_J8_19_0 :clusterJ5_J7_J8_9_0 :clusterJ5_J7_J8_10_0 :clusterJ5_J7_J8_10_1 :clusterJ5_J7_J8_10_2 :clusterJ5_J7_J8_20_0 :clusterJ5_J7_J8_14_0 :clusterJ5_J7_J8_15_0 :clusterJ5_J7_J8_15_1 :clusterJ5_J7_J8_21_0" shape="24.54,20.15 24.63,0.92 22.12,0.46 21.25,-0.10 20.63,-0.88 20.27,-1.88 20.16,-3.10 7.36,-3.24 6.89,-0.92 6.32,-0.11 5.54,0.48 4.54,0.83 3.31,0.95 3.39,20.12 5.80,20.55 6.64,21.11 7.23,21.88 7.58,22.88 7.68,24.10 20.48,24.30 20.96,21.99 21.53,21.18 22.31,20.60 23.32,20.26">
+        <request index="0"  response="000000000000000000" foes="000000000011000000" cont="0"/>
+        <request index="1"  response="100000000000000000" foes="111110000111000000" cont="0"/>
+        <request index="2"  response="100000000000000000" foes="111110000111000000" cont="0"/>
+        <request index="3"  response="100000000100000000" foes="111110000111000000" cont="0"/>
+        <request index="4"  response="100001110100000000" foes="111001110111000000" cont="1"/>
+        <request index="5"  response="000001110000000000" foes="000001110000000000" cont="0"/>
+        <request index="6"  response="000011110000011111" foes="100011110000011111" cont="0"/>
+        <request index="7"  response="000011110000011111" foes="100011110000011111" cont="0"/>
+        <request index="8"  response="011011110000011110" foes="011011110000011110" cont="1"/>
+        <request index="9"  response="000000000000000000" foes="011000000000000000" cont="0"/>
+        <request index="10" response="000000000100000000" foes="111000000111110000" cont="0"/>
+        <request index="11" response="000000000100000000" foes="111000000111110000" cont="0"/>
+        <request index="12" response="100000000100000000" foes="111000000111110000" cont="0"/>
+        <request index="13" response="100000000100001110" foes="111000000111001110" cont="1"/>
+        <request index="14" response="000000000000001110" foes="000000000000001110" cont="0"/>
+        <request index="15" response="000011111000011110" foes="000011111100011110" cont="0"/>
+        <request index="16" response="000011111000011110" foes="000011111100011110" cont="0"/>
+        <request index="17" response="000011110011011110" foes="000011110011011110" cont="1"/>
+    </junction>
+
+    <junction id=":clusterJ5_J7_J8_18_0" type="internal" x="20.41" y="11.41" incLanes=":clusterJ5_J7_J8_4_0 edge_L1_in_0 edge_L1_in_1 edge_L1_in_2" intLanes=":clusterJ5_J7_J8_6_0 :clusterJ5_J7_J8_6_1 :clusterJ5_J7_J8_8_0 :clusterJ5_J7_J8_9_0 :clusterJ5_J7_J8_10_0 :clusterJ5_J7_J8_10_1 :clusterJ5_J7_J8_10_2 :clusterJ5_J7_J8_15_0 :clusterJ5_J7_J8_15_1 :clusterJ5_J7_J8_17_0"/>
+    <junction id=":clusterJ5_J7_J8_19_0" type="internal" x="14.71" y="2.14" incLanes=":clusterJ5_J7_J8_8_0 edge_L3_in_0 edge_L3_in_1" intLanes=":clusterJ5_J7_J8_1_0 :clusterJ5_J7_J8_1_1 :clusterJ5_J7_J8_1_2 :clusterJ5_J7_J8_4_0 :clusterJ5_J7_J8_10_0 :clusterJ5_J7_J8_10_1 :clusterJ5_J7_J8_10_2 :clusterJ5_J7_J8_13_0 :clusterJ5_J7_J8_14_0 :clusterJ5_J7_J8_15_0 :clusterJ5_J7_J8_15_1"/>
+    <junction id=":clusterJ5_J7_J8_20_0" type="internal" x="7.37" y="9.64" incLanes=":clusterJ5_J7_J8_13_0 edge_L2_in_0 edge_L2_in_1 edge_L2_in_2" intLanes=":clusterJ5_J7_J8_0_0 :clusterJ5_J7_J8_1_0 :clusterJ5_J7_J8_1_1 :clusterJ5_J7_J8_1_2 :clusterJ5_J7_J8_6_0 :clusterJ5_J7_J8_6_1 :clusterJ5_J7_J8_8_0 :clusterJ5_J7_J8_15_0 :clusterJ5_J7_J8_15_1 :clusterJ5_J7_J8_17_0"/>
+    <junction id=":clusterJ5_J7_J8_21_0" type="internal" x="13.13" y="19.06" incLanes=":clusterJ5_J7_J8_17_0 edge_L4_in_0 edge_L4_in_1" intLanes=":clusterJ5_J7_J8_1_0 :clusterJ5_J7_J8_1_1 :clusterJ5_J7_J8_1_2 :clusterJ5_J7_J8_4_0 :clusterJ5_J7_J8_5_0 :clusterJ5_J7_J8_6_0 :clusterJ5_J7_J8_6_1 :clusterJ5_J7_J8_10_0 :clusterJ5_J7_J8_10_1 :clusterJ5_J7_J8_10_2 :clusterJ5_J7_J8_13_0"/>
+
+    <connection from="edge_L1_in" to="edge_L3_out" fromLane="0" toLane="0" via=":clusterJ5_J7_J8_9_0" tl="clusterJ5_J7_J8" linkIndex="9" dir="r" state="O"/>
+    <connection from="edge_L1_in" to="edge_L1_out" fromLane="0" toLane="0" via=":clusterJ5_J7_J8_10_0" tl="clusterJ5_J7_J8" linkIndex="10" dir="s" state="O"/>
+    <connection from="edge_L1_in" to="edge_L1_out" fromLane="1" toLane="1" via=":clusterJ5_J7_J8_10_1" tl="clusterJ5_J7_J8" linkIndex="11" dir="s" state="O"/>
+    <connection from="edge_L1_in" to="edge_L1_out" fromLane="2" toLane="2" via=":clusterJ5_J7_J8_10_2" tl="clusterJ5_J7_J8" linkIndex="12" dir="s" state="O"/>
+    <connection from="edge_L1_in" to="edge_L4_out" fromLane="2" toLane="1" via=":clusterJ5_J7_J8_13_0" tl="clusterJ5_J7_J8" linkIndex="13" dir="l" state="o"/>
+    <connection from="edge_L2_in" to="edge_L4_out" fromLane="0" toLane="0" via=":clusterJ5_J7_J8_0_0" tl="clusterJ5_J7_J8" linkIndex="0" dir="r" state="O"/>
+    <connection from="edge_L2_in" to="edge_L2_out" fromLane="0" toLane="0" via=":clusterJ5_J7_J8_1_0" tl="clusterJ5_J7_J8" linkIndex="1" dir="s" state="O"/>
+    <connection from="edge_L2_in" to="edge_L2_out" fromLane="1" toLane="1" via=":clusterJ5_J7_J8_1_1" tl="clusterJ5_J7_J8" linkIndex="2" dir="s" state="O"/>
+    <connection from="edge_L2_in" to="edge_L2_out" fromLane="2" toLane="2" via=":clusterJ5_J7_J8_1_2" tl="clusterJ5_J7_J8" linkIndex="3" dir="s" state="O"/>
+    <connection from="edge_L2_in" to="edge_L3_out" fromLane="2" toLane="1" via=":clusterJ5_J7_J8_4_0" tl="clusterJ5_J7_J8" linkIndex="4" dir="l" state="o"/>
+    <connection from="edge_L3_in" to="edge_L2_out" fromLane="0" toLane="0" via=":clusterJ5_J7_J8_14_0" tl="clusterJ5_J7_J8" linkIndex="14" dir="r" state="o"/>
+    <connection from="edge_L3_in" to="edge_L3_out" fromLane="0" toLane="0" via=":clusterJ5_J7_J8_15_0" tl="clusterJ5_J7_J8" linkIndex="15" dir="s" state="o"/>
+    <connection from="edge_L3_in" to="edge_L3_out" fromLane="1" toLane="1" via=":clusterJ5_J7_J8_15_1" tl="clusterJ5_J7_J8" linkIndex="16" dir="s" state="o"/>
+    <connection from="edge_L3_in" to="edge_L1_out" fromLane="1" toLane="2" via=":clusterJ5_J7_J8_17_0" tl="clusterJ5_J7_J8" linkIndex="17" dir="l" state="o"/>
+    <connection from="edge_L4_in" to="edge_L1_out" fromLane="0" toLane="0" via=":clusterJ5_J7_J8_5_0" tl="clusterJ5_J7_J8" linkIndex="5" dir="r" state="o"/>
+    <connection from="edge_L4_in" to="edge_L4_out" fromLane="0" toLane="0" via=":clusterJ5_J7_J8_6_0" tl="clusterJ5_J7_J8" linkIndex="6" dir="s" state="o"/>
+    <connection from="edge_L4_in" to="edge_L4_out" fromLane="1" toLane="1" via=":clusterJ5_J7_J8_6_1" tl="clusterJ5_J7_J8" linkIndex="7" dir="s" state="o"/>
+    <connection from="edge_L4_in" to="edge_L2_out" fromLane="1" toLane="2" via=":clusterJ5_J7_J8_8_0" tl="clusterJ5_J7_J8" linkIndex="8" dir="l" state="o"/>
+
+    <connection from=":clusterJ5_J7_J8_0" to="edge_L4_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":clusterJ5_J7_J8_1" to="edge_L2_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_1" to="edge_L2_out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_1" to="edge_L2_out" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_4" to="edge_L3_out" fromLane="0" toLane="1" via=":clusterJ5_J7_J8_18_0" dir="l" state="m"/>
+    <connection from=":clusterJ5_J7_J8_18" to="edge_L3_out" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":clusterJ5_J7_J8_5" to="edge_L1_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":clusterJ5_J7_J8_6" to="edge_L4_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_6" to="edge_L4_out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_8" to="edge_L2_out" fromLane="0" toLane="2" via=":clusterJ5_J7_J8_19_0" dir="l" state="m"/>
+    <connection from=":clusterJ5_J7_J8_19" to="edge_L2_out" fromLane="0" toLane="2" dir="l" state="M"/>
+    <connection from=":clusterJ5_J7_J8_9" to="edge_L3_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":clusterJ5_J7_J8_10" to="edge_L1_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_10" to="edge_L1_out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_10" to="edge_L1_out" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_13" to="edge_L4_out" fromLane="0" toLane="1" via=":clusterJ5_J7_J8_20_0" dir="l" state="m"/>
+    <connection from=":clusterJ5_J7_J8_20" to="edge_L4_out" fromLane="0" toLane="1" dir="l" state="M"/>
+    <connection from=":clusterJ5_J7_J8_14" to="edge_L2_out" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":clusterJ5_J7_J8_15" to="edge_L3_out" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_15" to="edge_L3_out" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":clusterJ5_J7_J8_17" to="edge_L1_out" fromLane="0" toLane="2" via=":clusterJ5_J7_J8_21_0" dir="l" state="m"/>
+    <connection from=":clusterJ5_J7_J8_21" to="edge_L1_out" fromLane="0" toLane="2" dir="l" state="M"/>
+
+</net>
