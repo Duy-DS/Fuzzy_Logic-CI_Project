@@ -106,7 +106,7 @@ class TrafficFuzzyController:
         print("Đã lưu 3 file ảnh (fig_arrival_mf.png, fig_queue_mf.png, fig_green_duration_mf.png) vào thư mục dự án!")
         plt.show()
 
-# --- KHU VỰC TEST THỬ CODE (Chỉ chạy khi em chạy trực tiếp file này) ---
+# --- KHU VỰC TEST THỬ CODE (Chỉ chạy khi chạy trực tiếp file này) ---
 if __name__ == "__main__":
     # Khởi tạo bộ điều khiển
     fuzzy_ai = TrafficFuzzyController()

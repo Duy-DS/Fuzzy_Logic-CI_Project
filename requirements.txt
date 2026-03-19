@@ -6,3 +6,5 @@ numpy
 matplotlib
 scipy
 networkx
+traci
+pandas

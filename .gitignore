@@ -48,5 +48,8 @@ Article/*
 #Chăn tất cả file từ thư mục Thesis
 Thesis/*
 
+#Chặn tất cả các file từ thư mục Output
+Output/*
+
 queue_out.xml
 tripinfo_out.xml

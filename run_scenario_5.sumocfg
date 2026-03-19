@@ -9,7 +9,7 @@
         <end value="3600"/>
     </time>
     <output>
-        <tripinfo-output value="tripinfo_out.xml"/>
-        <queue-output value="queue_out.xml"/>
+        <tripinfo-output value="Output/tripinfo_out.xml"/>
+        <queue-output value="Output/queue_out.xml"/>
     </output>
 </configuration>
