@@ -23,3 +23,6 @@
 - Thiết kế file cross.net.xml: Sử dụng phần netedit để thiết kế Sa bàn ngã tư
 - Thiết kế file scenario_5.rou.xml: Thiết kế lưu lượng cho kịch bản số 5, đây là mẫu cho các kịch bản khác
 - Thiết kế file run_scenario_5.sumocfg: file này đóng gói sa bàn và kịch bản lưu lượng để chạy nghiệm thu trên SUMO
+- Tích hợp Control Logic (Fuzzy Logic) với môi trường mô phỏng SUMO qua TraCI (`main.py`).
+- Xử lý mượt lỗi đóng traci đột ngột (`FatalTraCIError`).
+- Viết báo cáo `TRACKING_MEMBER4.md` và bàn giao lỗi kẹt pha đèn cho Thành viên 2 xử lý tiếp.
