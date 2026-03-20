@@ -1,14 +1,14 @@
 <configuration> 
     <input> 
-        <net-file value="../ngatu.net.xml"/> 
-        <route-files value="kb3.rou.xml"/> 
+        <net-file value="../../cross.net.xml"/> 
+        <route-files value="Scen_3.rou.xml"/> 
     </input> 
     <time> 
         <begin value="0"/> 
         <end value="3600"/> 
     </time> 
     <output> 
-        <tripinfo-output value="tripinfo_out.xml"/> 
-        <queue-output value="queue_out.xml"/> 
+        <tripinfo-output value="../../Output/tripinfo_Scen3.xml"/> 
+        <queue-output value="../../Output/queue_Scen3.xml"/> 
     </output> 
-</configuration> 
+</configuration>
