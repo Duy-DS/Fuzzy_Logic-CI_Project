@@ -4,48 +4,48 @@ from skfuzzy import control as ctrl
 
 class TrafficFuzzyController:
     def __init__(self):
-        # 1. KHỞI TẠO KHÔNG GIAN NỀN (UNIVERSE OF DISCOURSE)
-        # Số lượng xe tới (Arrival) từ 0 đến 80 xe [cite: 215]
+        # 1. KHỞI TẠO KHÔNG GIAN NỀN
+        # Số lượng xe tới từ 0 đến 80 xe
         self.arrival = ctrl.Antecedent(np.arange(0, 81, 1), 'arrival')
         
-        # Hàng đợi (Queue) từ 0 đến 45 xe [cite: 219]
+        # Hàng đợi từ 0 đến 45 xe
         self.queue = ctrl.Antecedent(np.arange(0, 46, 0.5), 'queue')
         
-        # Thời gian đèn xanh (Green Duration) từ 0 đến 60 giây [cite: 201, 226]
+        # Thời gian đèn xanh từ 0 đến 60 giây
         self.green_duration = ctrl.Consequent(np.arange(0, 61, 1), 'green_duration')
 
-        # 2. KHAI BÁO CÁC HÀM LIÊN THUỘC (MEMBERSHIP FUNCTIONS)
-        # Sử dụng hàm tam giác (trimf) theo đúng thiết kế của Thành viên 1 [cite: 204, 205]
+        # 2. KHAI BÁO CÁC HÀM LIÊN THUỘC
+        # Sử dụng hàm tam giác (trimf) theo đúng thiết kế của Thành viên 1
 
-        # Biến Arrival (Xe đang tới) [cite: 216, 217, 218]
-        self.arrival['F'] = fuzz.trimf(self.arrival.universe, [0, 0, 40])
-        self.arrival['MY'] = fuzz.trimf(self.arrival.universe, [20, 40, 60])
-        self.arrival['TMY'] = fuzz.trimf(self.arrival.universe, [40, 80, 80])
+        # Biến Arrival (Xe đang tới)
+        self.arrival['F'] = fuzz.trimf(self.arrival.universe, [0, 0, 40]) #F là ít
+        self.arrival['MY'] = fuzz.trimf(self.arrival.universe, [20, 40, 60])# MY là trung bình
+        self.arrival['TMY'] = fuzz.trimf(self.arrival.universe, [40, 80, 80])# TMY là nhiều
 
-        # Biến Queue (Hàng đợi) [cite: 220, 221, 222]
-        self.queue['S'] = fuzz.trimf(self.queue.universe, [0, 0, 22.5])
-        self.queue['M'] = fuzz.trimf(self.queue.universe, [10, 22.5, 35])
-        self.queue['L'] = fuzz.trimf(self.queue.universe, [22.5, 45, 45])
+        # Biến Queue (Hàng đợi)
+        self.queue['S'] = fuzz.trimf(self.queue.universe, [0, 0, 22.5])#S là ngắn
+        self.queue['M'] = fuzz.trimf(self.queue.universe, [10, 22.5, 35])# M là trung bình
+        self.queue['L'] = fuzz.trimf(self.queue.universe, [22.5, 45, 45])# L là dài
 
-        # Biến Đầu ra: Thời gian đèn xanh [cite: 224, 225, 226]
+        # Biến Đầu ra: Thời gian đèn xanh
         self.green_duration['S'] = fuzz.trimf(self.green_duration.universe, [0, 0, 30])
         self.green_duration['M'] = fuzz.trimf(self.green_duration.universe, [15, 30, 45])
         self.green_duration['L'] = fuzz.trimf(self.green_duration.universe, [30, 60, 60])
 
         # 3. XÂY DỰNG TẬP 9 LUẬT MỜ (FUZZY RULES)
-        # Dịch từ ma trận 3x3 ở Mục 3.4 trong báo cáo [cite: 233]
+        # Dịch từ ma trận 3x3 ở Mục 4.4 trong báo cáo
         
-        # Hàng 1: Khi Arrival là Ít (F) [cite: 233]
+        # Hàng 1: Khi Arrival là Ít (F)
         rule1 = ctrl.Rule(self.arrival['F'] & self.queue['S'], self.green_duration['S'])
         rule2 = ctrl.Rule(self.arrival['F'] & self.queue['M'], self.green_duration['S'])
         rule3 = ctrl.Rule(self.arrival['F'] & self.queue['L'], self.green_duration['S'])
 
-        # Hàng 2: Khi Arrival là Trung bình (MY) [cite: 233]
+        # Hàng 2: Khi Arrival là Trung bình (MY)
         rule4 = ctrl.Rule(self.arrival['MY'] & self.queue['S'], self.green_duration['M'])
         rule5 = ctrl.Rule(self.arrival['MY'] & self.queue['M'], self.green_duration['M'])
         rule6 = ctrl.Rule(self.arrival['MY'] & self.queue['L'], self.green_duration['S'])
 
-        # Hàng 3: Khi Arrival là Nhiều (TMY) [cite: 233]
+        # Hàng 3: Khi Arrival là Nhiều (TMY)
         rule7 = ctrl.Rule(self.arrival['TMY'] & self.queue['S'], self.green_duration['L'])
         rule8 = ctrl.Rule(self.arrival['TMY'] & self.queue['M'], self.green_duration['L'])
         rule9 = ctrl.Rule(self.arrival['TMY'] & self.queue['L'], self.green_duration['M'])

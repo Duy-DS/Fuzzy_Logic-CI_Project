@@ -1,0 +1,13 @@
+<routes>
+    <vType id="car_standard" accel="0.8" decel="4.5" sigma="0.5" length="5" maxSpeed="70" color="1,1,0"/> 
+    
+    <route id="route_L1" edges="E5 E7" />
+    <route id="route_L2" edges="-E7 -E5" />
+    <route id="route_L3" edges="-E6 E8" />
+    <route id="route_L4" edges="-E8 E6" />
+
+    <flow id="flow_L1_KB2" type="car_standard" route="route_L1" begin="0" end="3600" vehsPerHour="24" departLane="best"/>
+    <flow id="flow_L2" type="car_standard" route="route_L2" begin="0" end="3600" vehsPerHour="200" departLane="best"/> 
+    <flow id="flow_L3" type="car_standard" route="route_L3" begin="0" end="3600" vehsPerHour="400" departLane="best"/> 
+    <flow id="flow_L4" type="car_standard" route="route_L4" begin="0" end="3600" vehsPerHour="300" departLane="best"/> 
+</routes>

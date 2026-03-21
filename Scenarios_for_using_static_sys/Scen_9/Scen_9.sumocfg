@@ -1,0 +1,14 @@
+<configuration> 
+    <input> 
+        <net-file value="../../cross.net.xml"/> 
+        <route-files value="Scen_9.rou.xml"/> 
+    </input> 
+    <time> 
+        <begin value="0"/> 
+        <end value="3600"/> 
+    </time> 
+    <output> 
+        <tripinfo-output value="../../Output/static_sys/tripinfo_Scen9.xml"/> 
+        <queue-output value="../../Output/static_sys/queue_Scen9.xml"/> 
+    </output> 
+</configuration>
