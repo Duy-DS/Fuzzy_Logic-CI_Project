@@ -10,7 +10,6 @@ __pycache__/
 
 # 3. Du lieu
 # Chan tat ca cac file ben trong cac tang du lieu de tranh lam phinh to repo
-Graph/*
 *.csv
 *.json
 *.parquet
@@ -51,5 +50,4 @@ Thesis/*
 #Chặn tất cả các file từ thư mục Output
 Output/*
 
-queue_out.xml
-tripinfo_out.xml
+Graph/*
