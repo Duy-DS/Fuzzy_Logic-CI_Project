@@ -116,4 +116,18 @@ Dự án được thực hiện bởi tập thể sinh viên chuyên ngành, v�
 
 Xem chi tiết tiến độ tại diary.md.
 
+## 👤 Tác giả (Author)
+* **Tên/Nickname:** Duy-DS; nguyenthanhdat180905-cloud; TonOfWeight072501; nguyen-cong-tri; CHIVY2005
+* **Github:** 
+
+[Duy-DS](https://github.com/Duy-DS)
+
+[nguyenthanhdat180905-cloud](https://github.com/nguyenthanhdat180905-cloud)
+
+[TonOfWeight072501](https://github.com/TonOfWeight072501)
+
+[nguyen-cong-tri](https://github.com/nguyen-cong-tri)
+
+[CHIVY2005](https://github.com/CHIVY2005)
+
 © 2026. Dự án mã nguồn mở dành cho mục đích giáo dục và nghiên cứu học thuật.
