@@ -38,3 +38,6 @@
 - Tạo folder  Scenarios_for_using_fuzzy_logic và Scenarios_for_using_static_sys để lưu kịch bản thực nghiệm
 - Tạo mã nguồn generate_scenarios_static_sys.py để sinh hàng loạt kịch bản cho hệ thống tĩnh
 - Tạo mã nguồn run_static_experiments.py để chạy hàng loạt kịch bản của hệ thống tĩnh trên sumo và thu về dữ liệu
+
+## 22/3 
+- Viết mã nguồn graph_representing_fuzzy_sets.py để tạo sơ đồ luật mờ để trực quan
