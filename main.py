@@ -7,14 +7,14 @@ def run_scenario(scenario_id, ai_controller):
     print(f"\n========== ĐANG CHẠY KỊCH BẢN {scenario_id} ==========")
     
     # Chỉ đường dẫn vào đúng thư mục con của từng kịch bản
-    config_file = f"Scenarios/Scen_{scenario_id}/Scen_{scenario_id}.sumocfg"
+    config_file = f"Scenarios_for_using_fuzzy_logic/Scen_{scenario_id}/Scen_{scenario_id}.sumocfg"
     
     # Dùng 'sumo' thay vì 'sumo-gui' để chạy ngầm siêu tốc. 
     # (Nếu Hội đồng muốn xem hình, em đổi chữ "sumo" thành "sumo-gui" nhé)
     sumo_cmd = ["sumo-gui", "-c", config_file, "--start", "--quit-on-end"] 
     traci.start(sumo_cmd)
     
-    tls_id = "J15"
+    tls_id = "clusterJ5_J7_J8"
     step = 0
     prev_phase = -1
 
@@ -25,8 +25,8 @@ def run_scenario(scenario_id, ai_controller):
         
         # Bắt khoảnh khắc đèn chuyển sang xanh cho hướng chính
         if current_phase == 0 and current_phase != prev_phase:
-            arrival_count = traci.edge.getLastStepVehicleNumber("E5")
-            queue_count = traci.edge.getLastStepHaltingNumber("-E6") + traci.edge.getLastStepHaltingNumber("-E8")
+            arrival_count = traci.edge.getLastStepVehicleNumber("edge_L1_in")
+            queue_count = traci.edge.getLastStepHaltingNumber("edge_L3_in") + traci.edge.getLastStepHaltingNumber("edge_L4_in")
             
             arrival_count = min(arrival_count, 80)
             queue_count = min(queue_count, 45)

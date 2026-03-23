@@ -2,6 +2,7 @@
     <input> 
         <net-file value="../../cross.net.xml"/> 
         <route-files value="Scen_1.rou.xml"/> 
+        <additional-files value="../../addition.add.xml"/>
     </input> 
     <time> 
         <begin value="0"/> 

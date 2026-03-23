@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-03-22T10:31:22.274062+07:00 by Eclipse SUMO netedit 1.26.0
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <!-- StoppingPlaces -->
+    <parkingArea id="pa_0" lane="edge_L4_out_0" startPos="41.96" endPos="51.96"/>
+    <parkingArea id="pa_1" lane="edge_L4_in_0" startPos="25.14" endPos="35.14"/>
+    <parkingArea id="pa_2" lane="edge_L4_out_0" startPos="29.65" endPos="39.65"/>
+    <parkingArea id="pa_3" lane="edge_L1_out_0" startPos="57.85" endPos="67.85"/>
+    <parkingArea id="pa_4" lane="edge_L1_out_0" startPos="68.83" endPos="78.83"/>
+    <parkingArea id="pa_5" lane="edge_L2_in_0" startPos="99.77" endPos="109.77"/>
+    <parkingArea id="pa_6" lane="edge_L3_in_0" startPos="17.83" endPos="27.83"/>
+    <parkingArea id="pa_7" lane="edge_L2_out_0" startPos="71.63" endPos="81.63"/>
+    <parkingArea id="pa_8" lane="edge_L1_in_0" startPos="88.73" endPos="98.73"/>
+    <parkingArea id="pa_9" lane="edge_L3_out_0" startPos="45.06" endPos="55.06"/>
+    <!-- Shapes -->
+    <poly id="po_0" type="Residential" color="214,208,6" fill="1" layer="0.00" shape="22.595181,49.490133 23.086218,25.429342 24.952157,22.974160 83.680127,22.875952 83.778334,51.159657 66.592055,60.489351 40.665326,59.605486 40.665326,50.472206 22.693388,49.490133"/>
+    <poly id="po_1" type="Residential" color="168,194,22" fill="1" layer="0.00" shape="22.551937,77.857824 22.682651,70.668558 40.721173,70.929986 40.459745,60.865014 66.863959,61.780011 85.817478,52.368608 121.894522,53.022178 121.110239,81.125672 22.421223,79.949247 22.290509,77.334969"/>
+    <poly id="po_10" type="Residential" color="168,194,22" fill="1" layer="0.00" shape="-164.098228,-4.206999 -79.529705,-5.480622 -76.982460,-47.000709 -161.805707,-47.764883 -164.098228,-4.206999"/>
+    <poly id="po_2" type="Residential" color="168,194,22" fill="1" layer="0.00" shape="85.266123,50.792406 85.107960,32.129072 104.720277,32.129072 105.036605,23.430060 192.501215,24.062715 191.552232,51.899553 85.266123,50.634242"/>
+    <poly id="po_3" type="Residential" color="214,208,6" fill="1" layer="0.00" shape="23.607382,-5.480694 25.983999,-2.391092 83.022804,-2.747584 84.448774,-29.603355 23.250890,-32.098802 23.726213,-5.005370"/>
+    <poly id="po_4" type="Residential" color="168,194,22" fill="1" layer="0.00" shape="23.631996,-33.477342 23.842512,-64.633723"/>
+    <poly id="po_5" type="Residential" color="168,194,22" fill="1" layer="0.00" shape="22.762815,-42.341881 85.636214,-40.250459 87.335495,-64.563249 23.285670,-65.478247 23.024243,-42.211167"/>
+    <poly id="po_6" type="Residential" color="168,194,22" fill="1" layer="0.00" shape="104.197591,-2.212706 105.504731,-29.139775 195.828055,-30.839056 193.344490,-1.428422 103.805450,-2.212706"/>
+    <poly id="po_7" type="Residential" color="214,208,6" fill="1" layer="0.00" shape="4.903516,25.603734 2.606977,22.924438 -61.887497,23.498573 -62.078875,51.822555 3.181112,50.865664 4.712138,26.369247 4.712138,25.029599"/>
+    <poly id="po_8" type="Residential" color="168,194,22" fill="1" layer="0.00" shape="-163.233957,23.984450 -81.811206,23.114549 -81.985186,53.039150 -164.103858,53.387110 -162.885997,24.854351 -162.538036,24.158430"/>
+    <poly id="po_9" type="Residential" color="214,208,6" fill="1" layer="0.00" shape="-59.543159,-1.702150 0.084613,-2.018478 3.564218,-5.498083 4.196873,-47.727831 -58.910504,-46.778848 -59.384995,-1.543987"/>
+</additional>
