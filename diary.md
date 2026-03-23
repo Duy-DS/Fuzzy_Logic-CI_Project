@@ -41,3 +41,7 @@
 
 ## 22/3 
 - Viết mã nguồn graph_representing_fuzzy_sets.py để tạo sơ đồ luật mờ để trực quan
+
+## 23/3
+- Merge sa bàn ngã tư hoàn chỉnh
+- Chạy thực nghiệm lại và đánh giá kết luận lại
