@@ -45,3 +45,6 @@
 ## 23/3
 - Merge sa bàn ngã tư hoàn chỉnh
 - Chạy thực nghiệm lại và đánh giá kết luận lại
+
+## 24/3
+- Bổ sung file compare_performance_two_systems_charts.py để vẽ biểu đồ so sánh hiệu suất của 2 hệ thống.
