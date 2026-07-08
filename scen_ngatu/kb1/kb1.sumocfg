@@ -1,0 +1,14 @@
+<configuration> 
+    <input> 
+        <net-file value="../ngatu.net.xml"/> 
+        <route-files value="kb1.rou.xml"/> 
+    </input> 
+    <time> 
+        <begin value="0"/> 
+        <end value="3600"/> 
+    </time> 
+    <output> 
+        <tripinfo-output value="tripinfo_out.xml"/> 
+        <queue-output value="queue_out.xml"/> 
+    </output> 
+</configuration> 
