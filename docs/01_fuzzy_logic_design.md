@@ -1,7 +1,7 @@
 # [FTL26] 01. Mamdani Fuzzy Logic Controller Design
 
 ## 1. Overview
-The `[FTL26]` adaptive traffic signal controller replaces fixed-cycle 60-second green phases with a **two-input, single-output Mamdani Fuzzy Inference System (FIS)** implemented via `scikit-fuzzy` in [fuzzy_engine.py](file:///f:/Study%20Materials/specialized_subject/Computational%20Intelligence%20(CI)/CI_Final_PJ/src/ftl26/controller/fuzzy_engine.py) and parameterized in [fuzzy_params.yaml](file:///f:/Study%20Materials/specialized_subject/Computational%20Intelligence%20(CI)/CI_Final_PJ/configs/fuzzy_params.yaml).
+The `[FTL26]` adaptive traffic signal controller replaces fixed-cycle 60-second green phases with a **two-input, single-output Mamdani Fuzzy Inference System (FIS)** implemented via `scikit-fuzzy` in [fuzzy_engine.py](../src/ftl26/controller/fuzzy_engine.py) and parameterized in [fuzzy_params.yaml](../configs/fuzzy_params.yaml).
 
 ## 2. Linguistic Variables & Membership Functions
 All variables use triangular membership functions (`trimf`) over discrete universes of discourse:
@@ -18,7 +18,7 @@ All variables use triangular membership functions (`trimf`) over discrete univer
 | `green_duration` | Output (Phase 0 Green) | `[0, 60]` (step `1`) | `M` | Medium | `[15, 30, 45]` |
 | `green_duration` | Output (Phase 0 Green) | `[0, 60]` (step `1`) | `L` | Long | `[30, 60, 60]` |
 
-![Membership Functions](../../assets/fuzzy_system/membership_functions.png)
+![Membership Functions](../assets/fuzzy_system/membership_functions.png)
 
 ## 3. Mamdani 3x3 Rule Matrix
 The rule base balances primary artery throughput against cross-street starvation:
@@ -33,4 +33,5 @@ The rule base balances primary artery throughput against cross-street starvation
 - **Defuzzification:** Centroid method (`centroid`), outputting green duration rounded to 0.1s.
 - **Safety Clamping:** Inputs exceeding `[0, 80]` (arrival) or `[0, 45]` (queue) are clamped before fuzzification.
 
-![3D Control Surface](../../assets/fuzzy_system/control_surface_3d.png)
+![3D Control Surface](../assets/fuzzy_system/control_surface_3d.png)
+

@@ -15,11 +15,11 @@ flowchart LR
     CSV --> VIZ["plot_benchmarks.py"]
 ```
 
-![SUMO TraCI Pipeline](../../assets/architecture/sumo_traci_pipeline.png)
+![SUMO TraCI Pipeline](../assets/architecture/sumo_traci_pipeline.png)
 
 ## 2. SUMO Intersection Topology
-- **Network File:** [cross.net.xml](file:///f:/Study%20Materials/specialized_subject/Computational%20Intelligence%20(CI)/CI_Final_PJ/sumo_networks/cross.net.xml)
-- **Additional Elements:** [addition.add.xml](file:///f:/Study%20Materials/specialized_subject/Computational%20Intelligence%20(CI)/CI_Final_PJ/sumo_networks/addition.add.xml)
+- **Network File:** [cross.net.xml](../sumo_networks/cross.net.xml)
+- **Additional Elements:** [addition.add.xml](../sumo_networks/addition.add.xml)
 - **Traffic Light Controller ID:** `clusterJ5_J7_J8`
 - **Monitored Approaches:**
   - Primary Arrival Edge: `edge_L1_in` (variable demand `0` to `4,590 veh/h`)
@@ -29,8 +29,9 @@ flowchart LR
 - **Mixed Traffic Composition:** 70% passenger cars, 20% motorcycles, 10% buses.
 
 ## 3. Control Loop Execution
-In [run_adaptive.py](file:///f:/Study%20Materials/specialized_subject/Computational%20Intelligence%20(CI)/CI_Final_PJ/src/ftl26/simulation/run_adaptive.py):
+In [run_adaptive.py](../src/ftl26/simulation/run_adaptive.py):
 1. `TraCIManager.start()` launches `sumo` (or `sumo-gui` with `--gui`) on the scenario `.sumocfg`.
 2. At each simulation step (`0` to `3600` seconds), `TraCIManager.get_current_phase()` monitors `clusterJ5_J7_J8`.
 3. On transition into phase `0` (`current_phase == 0 and current_phase != prev_phase`), `TraCIManager.get_arrival_and_queue()` reads `edge_L1_in` vehicle count and `edge_L3_in + edge_L4_in` halting vehicle counts.
 4. `MamdaniTrafficController.compute(arrival, queue)` returns the centroid-defuzzified green duration, applied via `traci.trafficlight.setPhaseDuration()`.
+
