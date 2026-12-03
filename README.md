@@ -10,6 +10,8 @@
 [![Pytest](https://img.shields.io/badge/Pytest-10%20Passed-success)](tests/test_fuzzy_engine.py)
 [![CI](https://github.com/Duy-DS/Fuzzy_Logic-CI_Project/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 
+> **Điều hướng nhanh:** Khám phá [**Bản đồ Tri thức & Kiến trúc Sống (`docs/KNOWLEDGE_MAP.md`)**](docs/KNOWLEDGE_MAP.md) với sơ đồ Mermaid tương tác (bấm trực tiếp vào từng khối để mở code), lộ trình đọc hiểu 15 phút và cây phân rã 3 cấp từng tệp.
+
 | Hàm liên thuộc (Membership Functions) | Mặt điều khiển 3D (Mamdani Control Surface) |
 | :---: | :---: |
 | ![Membership Functions](assets/fuzzy_system/membership_functions.png) | ![3D Control Surface](assets/fuzzy_system/control_surface_3d.png) |
@@ -274,6 +276,7 @@ flake8 src tests --max-line-length=120
 
 | Tài liệu | Nội dung Chính |
 | :--- | :--- |
+| [**Living Knowledge Map**](docs/KNOWLEDGE_MAP.md) | Sơ đồ tương tác kiểu mạng nơ-ron (click vào node), lộ trình 15 phút & cây tri thức 3 cấp |
 | [01. Mamdani Fuzzy Logic Design](docs/01_fuzzy_logic_design.md) | Chi tiết biến ngôn ngữ, hàm liên thuộc `trimf`, ma trận 9 luật và mặt điều khiển 3D |
 | [02. System Architecture & TraCI](docs/02_system_architecture.md) | Kiến trúc phân tách trách nhiệm, topology nút giao `clusterJ5_J7_J8` và vòng lặp TraCI |
 | [03. Experimental Benchmark Report](docs/03_benchmark_report.md) | Phân tích định lượng 9 kịch bản (`0 – 4.590 xe/giờ`) và đánh giá trade-off |
