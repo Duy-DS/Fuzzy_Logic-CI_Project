@@ -1,0 +1,15 @@
+<configuration>
+    <input>
+        <net-file value="../../../../sumo_networks/cross.net.xml"/>
+        <route-files value="Scen_1.rou.xml"/>
+        <additional-files value="../../../../sumo_networks/addition.add.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+    </time>
+    <output>
+        <tripinfo-output value="../../../../results/logs/baseline_static/tripinfo_Scen1.xml"/>
+        <queue-output value="../../../../results/logs/baseline_static/queue_Scen1.xml"/>
+    </output>
+</configuration>
