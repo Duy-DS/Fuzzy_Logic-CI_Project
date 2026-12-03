@@ -1,73 +1,85 @@
-#Đây là mã nguồn vẽ biểu đồ so sánh hiệu suất của hệ thống tĩnh và hệ thống mờ
+"""Generate 300 DPI throughput and waiting-time benchmark comparison charts."""
 
+from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
-import os
+import pandas as pd
 
-# 1. Khởi tạo thư mục lưu ảnh nếu chưa có
-if not os.path.exists("Graph"):
-    os.makedirs("Graph")
+from ftl26.config import get_project_root, load_yaml_config
 
-# 2. Nạp tập dữ liệu thực nghiệm đã được kiểm chứng
-scenarios = ['Kịch bản 1', 'Kịch bản 2', 'Kịch bản 3', 'Kịch bản 4', 'Kịch bản 5', 'Kịch bản 6', 'Kịch bản 7', 'Kịch bản 8', 'Kịch bản 9']
-x = np.arange(len(scenarios))  # Vị trí các nhãn trên trục X
-width = 0.35  # Độ rộng của cột
 
-# Dữ liệu Năng lực thông hành (Số xe giải tỏa)
-throughput_static = [894, 917, 2112, 1939, 2140, 1473, 2085, 2092, 2091]
-throughput_fuzzy = [900, 924, 4706, 1968, 4262, 1489, 5171, 3769, 5492]
+def plot_benchmarks(metrics_csv: Path, output_dir: Path) -> None:
+    """Plot side-by-side bar charts comparing Static 60s vs Adaptive Fuzzy Logic."""
+    df = pd.read_csv(metrics_csv)
+    scenarios = [f"Scen {sid}\n({flow} veh/h)" for sid, flow in zip(df["scenario_id"], df["flow_L1_veh_per_hour"])]
+    x = np.arange(len(scenarios))
+    width = 0.36
 
-# Dữ liệu Thời gian chờ trung bình (giây)
-wait_static = [8.45, 8.28, 48.58, 13.47, 47.54, 9.23, 48.69, 48.09, 48.78]
-wait_fuzzy = [0.0, 5.34, 26.81, 16.56, 27.06, 12.43, 26.49, 27.00, 25.91]
+    output_dir.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update({"font.size": 10, "font.family": "sans-serif"})
 
-# Cài đặt phông chữ và kích thước tổng thể chuẩn báo cáo khoa học
-plt.rcParams.update({'font.size': 12, 'font.family': 'sans-serif'})
+    # 1. Throughput comparison
+    fig1, ax1 = plt.subplots(figsize=(12, 6))
+    r1 = ax1.bar(
+        x - width / 2, df["static_throughput"], width,
+        label="Static Cycle (60s)", color="#e74c3c", edgecolor="black", linewidth=0.7,
+    )
+    r2 = ax1.bar(
+        x + width / 2, df["adaptive_throughput"], width,
+        label="Mamdani Fuzzy Logic", color="#2ecc71", edgecolor="black", linewidth=0.7,
+    )
+    ax1.set_ylabel("Cleared Vehicles (Throughput)", fontsize=11)
+    ax1.set_title(
+        "[FTL26] Intersection Throughput: Static 60s vs. Mamdani Fuzzy Logic",
+        fontsize=13, fontweight="bold", pad=14,
+    )
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(scenarios, fontsize=9)
+    ax1.legend(loc="upper left")
+    ax1.grid(axis="y", linestyle="--", alpha=0.6)
+    ax1.bar_label(r1, padding=3, fontsize=8.5)
+    ax1.bar_label(r2, padding=3, fontsize=8.5)
+    plt.tight_layout()
+    tp_path = output_dir / "throughput_comparison.png"
+    plt.savefig(tp_path, dpi=300)
+    plt.close(fig1)
+    print(f"Saved throughput chart -> {tp_path}")
 
-# ==========================================
-# BIỂU ĐỒ 1: Dành cho Bản trình chiếu 16 (Năng lực thông hành)
-# ==========================================
-fig1, ax1 = plt.subplots(figsize=(10, 6))
-rects1_1 = ax1.bar(x - width/2, throughput_static, width, label='Đèn tĩnh (60s)', color='#e74c3c', edgecolor='black')
-rects1_2 = ax1.bar(x + width/2, throughput_fuzzy, width, label='Fuzzy Logic', color='#2ecc71', edgecolor='black')
+    # 2. Average waiting time comparison
+    fig2, ax2 = plt.subplots(figsize=(12, 6))
+    w1 = ax2.bar(
+        x - width / 2, df["static_avg_wait_s"], width,
+        label="Static Cycle (60s)", color="#e74c3c", edgecolor="black", linewidth=0.7,
+    )
+    w2 = ax2.bar(
+        x + width / 2, df["adaptive_avg_wait_s"], width,
+        label="Mamdani Fuzzy Logic", color="#3498db", edgecolor="black", linewidth=0.7,
+    )
+    ax2.set_ylabel("Average Waiting Time (s/vehicle)", fontsize=11)
+    ax2.set_title(
+        "[FTL26] Average Waiting Time: Static 60s vs. Mamdani Fuzzy Logic",
+        fontsize=13, fontweight="bold", pad=14,
+    )
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(scenarios, fontsize=9)
+    ax2.legend(loc="upper left")
+    ax2.grid(axis="y", linestyle="--", alpha=0.6)
+    ax2.bar_label(w1, padding=3, fontsize=8.5, fmt="%.2f")
+    ax2.bar_label(w2, padding=3, fontsize=8.5, fmt="%.2f")
+    plt.tight_layout()
+    wt_path = output_dir / "waiting_time_comparison.png"
+    plt.savefig(wt_path, dpi=300)
+    plt.close(fig2)
+    print(f"Saved waiting time chart -> {wt_path}")
 
-ax1.set_ylabel('Số lượng phương tiện giải tỏa (Xe)')
-ax1.set_title('SO SÁNH NĂNG LỰC THÔNG HÀNH (THROUGHPUT) GIỮA HAI HỆ THỐNG', fontweight='bold', pad=20)
-ax1.set_xticks(x)
-ax1.set_xticklabels(scenarios)
-ax1.legend(loc='upper left')
-ax1.grid(axis='y', linestyle='--', alpha=0.7)
 
-# Gắn số liệu trực tiếp lên đỉnh cột
-ax1.bar_label(rects1_1, padding=3, fontsize=9)
-ax1.bar_label(rects1_2, padding=3, fontsize=9)
+def main() -> None:
+    cfg = load_yaml_config("configs/simulation_config.yaml")
+    root = get_project_root()
+    metrics_csv = root / cfg["simulation"]["metrics_summary_csv"]
+    output_dir = root / "assets" / "benchmarks"
+    plot_benchmarks(metrics_csv, output_dir)
 
-plt.xticks(rotation=45)
-plt.tight_layout()
-plt.savefig("Graph/Throughput_Chart.png", dpi=300)
-plt.close()
 
-# ==========================================
-# BIỂU ĐỒ 2: Dành cho Bản trình chiếu 17 (Thời gian chờ trung bình)
-# ==========================================
-fig2, ax2 = plt.subplots(figsize=(10, 6))
-rects2_1 = ax2.bar(x - width/2, wait_static, width, label='Đèn tĩnh (60s)', color='#e74c3c', edgecolor='black')
-rects2_2 = ax2.bar(x + width/2, wait_fuzzy, width, label='Fuzzy Logic', color='#3498db', edgecolor='black')
-
-ax2.set_ylabel('Thời gian chờ trung bình (Giây)')
-ax2.set_title('SO SÁNH THỜI GIAN CHỜ TRUNG BÌNH GIỮA HAI HỆ THỐNG', fontweight='bold', pad=20)
-ax2.set_xticks(x)
-ax2.set_xticklabels(scenarios)
-ax2.legend(loc='upper left')
-ax2.grid(axis='y', linestyle='--', alpha=0.7)
-
-# Gắn số liệu trực tiếp lên đỉnh cột
-ax2.bar_label(rects2_1, padding=3, fontsize=9)
-ax2.bar_label(rects2_2, padding=3, fontsize=9)
-
-plt.xticks(rotation=45)
-plt.tight_layout()
-plt.savefig("Graph/WaitTime_Chart.png", dpi=300)
-plt.close()
-
-print("Đã vẽ xong! ")
+if __name__ == "__main__":
+    main()

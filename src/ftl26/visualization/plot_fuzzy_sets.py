@@ -1,99 +1,89 @@
-import numpy as np
+"""Generate 300 DPI membership function plots and 3D Mamdani control surface."""
+
+from pathlib import Path
 import matplotlib.pyplot as plt
-import os
+import numpy as np
+import skfuzzy as fuzz
 
-# Định nghĩa hàm toán học cho tập mờ hình tam giác
-def hinh_tam_giac(x, toa_do_dinh):
-    a, b, c = toa_do_dinh
-    y = np.zeros_like(x)
-    idx1 = (x >= a) & (x <= b)
-    idx2 = (x >= b) & (x <= c)
-    if b > a: y[idx1] = (x[idx1] - a) / (b - a)
-    if c > b: y[idx2] = (c - x[idx2]) / (c - b)
-    return y
+from ftl26.config import get_project_root, load_yaml_config
+from ftl26.controller.fuzzy_engine import MamdaniTrafficController
 
-# Định nghĩa hàm toán học cho tập mờ hình thang
-def hinh_thang(x, toa_do_dinh):
-    a, b, c, d = toa_do_dinh
-    y = np.zeros_like(x)
-    idx1 = (x >= a) & (x < b)
-    idx2 = (x >= b) & (x <= c)
-    idx3 = (x > c) & (x <= d)
-    if b > a: y[idx1] = (x[idx1] - a) / (b - a)
-    y[idx2] = 1.0
-    if d > c: y[idx3] = (d - x[idx3]) / (d - c)
-    return y
 
-# Thiết lập định dạng hiển thị cho tất cả đồ thị
-plt.rcParams.update({'font.size': 12})
+def plot_membership_functions(output_path: Path) -> None:
+    """Plot 3-panel triangular membership functions for arrival, queue, and green_duration."""
+    cfg = load_yaml_config("configs/fuzzy_params.yaml")
+    variables = cfg["variables"]
 
-# =========================================================
-# 1. BIẾN ĐẦU VÀO: LƯU LƯỢNG PHƯƠNG TIỆN (xe/giờ)
-# =========================================================
-x_luu_luong = np.linspace(0, 5000, 500)
-ll_thap = hinh_thang(x_luu_luong, [0, 0, 1000, 2000])
-ll_trung_binh = hinh_tam_giac(x_luu_luong, [1000, 2500, 4000])
-ll_cao = hinh_thang(x_luu_luong, [3000, 4000, 5000, 5000])
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4.8))
+    specs = [
+        ("arrival", "Arrival (vehicles on edge_L1_in)", "Vehicles", axes[0]),
+        ("queue", "Queue (halting vehicles on L3/L4)", "Vehicles", axes[1]),
+        ("green_duration", "Green Duration (output)", "Duration (s)", axes[2]),
+    ]
+    colors = ["#2563eb", "#16a34a", "#dc2626"]
 
-plt.figure(figsize=(8, 4))
-plt.plot(x_luu_luong, ll_thap, 'b', linewidth=2, label='Thấp')
-plt.plot(x_luu_luong, ll_trung_binh, 'g', linewidth=2, label='Trung bình')
-plt.plot(x_luu_luong, ll_cao, 'r', linewidth=2, label='Cao')
-plt.title('Đồ thị hàm liên thuộc: Lưu lượng phương tiện')
-plt.xlabel('Lưu lượng (xe/giờ)')
-plt.ylabel('Mức độ liên thuộc')
-plt.legend()
-plt.grid(True, linestyle='--', alpha=0.6)
-plt.tight_layout()
+    for var_key, title, xlabel, ax in specs:
+        var_cfg = variables[var_key]
+        x = np.arange(var_cfg["min"], var_cfg["max"] + var_cfg["step"], var_cfg["step"])
+        for (term, mf), color in zip(var_cfg["membership_functions"].items(), colors):
+            y = fuzz.trimf(x, mf["vertices"])
+            ax.plot(x, y, linewidth=2.2, color=color, label=f"{term} ({mf['label']})")
+            ax.fill_between(x, 0, y, color=color, alpha=0.08)
 
-if not os.path.exists("Graph"):
-            os.makedirs("Graph")
-plt.savefig('Graph/Ham_Lien_Thuoc_Luu_Luong.png', dpi=300) # Lưu ảnh chất lượng cao
+        ax.set_title(title, fontsize=11, fontweight="bold")
+        ax.set_xlabel(xlabel, fontsize=10)
+        ax.set_ylabel("Membership Degree", fontsize=10)
+        ax.set_ylim(-0.05, 1.08)
+        ax.grid(True, linestyle="--", alpha=0.5)
+        ax.legend(loc="best", fontsize=8.5)
 
-# =========================================================
-# 2. BIẾN ĐẦU VÀO: CHIỀU DÀI HÀNG ĐỢI (số lượng xe)
-# =========================================================
-x_hang_doi = np.linspace(0, 100, 500)
-hd_ngan = hinh_thang(x_hang_doi, [0, 0, 20, 40])
-hd_vua = hinh_tam_giac(x_hang_doi, [20, 50, 80])
-hd_dai = hinh_thang(x_hang_doi, [60, 80, 100, 100])
+    fig.suptitle("[FTL26] Mamdani Fuzzy Inference Membership Functions", fontsize=13, fontweight="bold", y=1.02)
+    plt.tight_layout()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved membership functions -> {output_path}")
 
-plt.figure(figsize=(8, 4))
-plt.plot(x_hang_doi, hd_ngan, 'b', linewidth=2, label='Ngắn')
-plt.plot(x_hang_doi, hd_vua, 'g', linewidth=2, label='Trung bình')
-plt.plot(x_hang_doi, hd_dai, 'r', linewidth=2, label='Dài')
-plt.title('Đồ thị hàm liên thuộc: Chiều dài hàng đợi')
-plt.xlabel('Hàng đợi (xe)')
-plt.ylabel('Mức độ liên thuộc')
-plt.legend()
-plt.grid(True, linestyle='--', alpha=0.6)
-plt.tight_layout()
 
-if not os.path.exists("Graph"):
-            os.makedirs("Graph")
-plt.savefig('Graph/Ham_Lien_Thuoc_Hang_Doi.png', dpi=300)
+def plot_control_surface_3d(output_path: Path) -> None:
+    """Plot 3D Mamdani control surface (arrival x queue -> green_duration) at 300 DPI."""
+    controller = MamdaniTrafficController()
+    arr_vals = np.linspace(0, 80, 33)
+    que_vals = np.linspace(0, 45, 31)
+    arr_grid, que_grid = np.meshgrid(arr_vals, que_vals)
+    z_grid = np.zeros_like(arr_grid)
 
-# =========================================================
-# 3. BIẾN ĐẦU RA: THỜI LƯỢNG ĐÈN XANH (giây)
-# =========================================================
-x_den_xanh = np.linspace(0, 60, 500)
-dx_ngan = hinh_thang(x_den_xanh, [0, 0, 15, 25])
-dx_trung_binh = hinh_tam_giac(x_den_xanh, [15, 30, 45])
-dx_dai = hinh_thang(x_den_xanh, [35, 45, 60, 60])
+    for i in range(arr_grid.shape[0]):
+        for j in range(arr_grid.shape[1]):
+            z_grid[i, j] = controller.compute(float(arr_grid[i, j]), float(que_grid[i, j]))
 
-plt.figure(figsize=(8, 4))
-plt.plot(x_den_xanh, dx_ngan, 'b', linewidth=2, label='Ngắn')
-plt.plot(x_den_xanh, dx_trung_binh, 'g', linewidth=2, label='Trung bình')
-plt.plot(x_den_xanh, dx_dai, 'r', linewidth=2, label='Dài')
-plt.title('Đồ thị hàm liên thuộc: Thời lượng đèn xanh')
-plt.xlabel('Thời gian (giây)')
-plt.ylabel('Mức độ liên thuộc')
-plt.legend()
-plt.grid(True, linestyle='--', alpha=0.6)
-plt.tight_layout()
+    fig = plt.figure(figsize=(10, 7))
+    ax = fig.add_subplot(111, projection="3d")
+    surf = ax.plot_surface(arr_grid, que_grid, z_grid, cmap="viridis", edgecolor="none", alpha=0.92)
 
-if not os.path.exists("Graph"):
-            os.makedirs("Graph")
-plt.savefig('Graph/Ham_Lien_Thuoc_Den_Xanh.png', dpi=300)
+    ax.set_xlabel("Arrival (vehicles)", fontsize=10, labelpad=8)
+    ax.set_ylabel("Cross-Street Queue (vehicles)", fontsize=10, labelpad=8)
+    ax.set_zlabel("Green Duration (s)", fontsize=10, labelpad=8)
+    ax.set_title(
+        "[FTL26] Mamdani Fuzzy Control Surface (Centroid Defuzzification)",
+        fontsize=12, fontweight="bold", pad=14,
+    )
+    ax.view_init(elev=28, azim=-130)
+    fig.colorbar(surf, shrink=0.55, aspect=12, pad=0.1, label="Green Duration (s)")
 
-print("Đã khởi tạo thành công ba biểu đồ hàm liên thuộc!")
+    plt.tight_layout()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved 3D control surface -> {output_path}")
+
+
+def main() -> None:
+    root = get_project_root()
+    fuzzy_dir = root / "assets" / "fuzzy_system"
+    plot_membership_functions(fuzzy_dir / "membership_functions.png")
+    plot_control_surface_3d(fuzzy_dir / "control_surface_3d.png")
+
+
+if __name__ == "__main__":
+    main()
