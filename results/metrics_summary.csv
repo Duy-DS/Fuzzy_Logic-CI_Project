@@ -1,0 +1,10 @@
+scenario_id,label,flow_L1_veh_per_hour,static_throughput,adaptive_throughput,throughput_gain_pct,static_avg_wait_s,adaptive_avg_wait_s,wait_reduction_pct
+1,Scenario 1 (Zero L1),0,894,900,0.67,8.45,0.0,100.0
+2,Scenario 2 (Very Low),24,917,924,0.76,8.28,5.34,35.51
+3,Scenario 3 (Heavy),3804,2112,4706,122.82,48.58,26.81,44.81
+4,Scenario 4 (Moderate),1068,1939,1968,1.5,13.47,16.56,-22.94
+5,Scenario 5 (High),3360,2140,4262,99.16,47.54,27.06,43.08
+6,Scenario 6 (Low-Moderate),588,1473,1489,1.09,9.23,12.43,-34.67
+7,Scenario 7 (Near Saturation),4272,2085,5171,148.01,48.69,26.49,45.59
+8,Scenario 8 (Medium-High),2868,2092,3769,80.16,48.09,27.0,43.86
+9,Scenario 9 (Peak Congestion),4590,2091,5492,162.65,48.78,25.91,46.88
