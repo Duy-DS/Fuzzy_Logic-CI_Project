@@ -295,3 +295,4 @@ Dành cho thành viên mới, giảng viên hoặc reviewer muốn nắm trọn 
 | **Visualization** | [`src/ftl26/visualization/plot_fuzzy_sets.py`](../src/ftl26/visualization/plot_fuzzy_sets.py) | Vẽ MF & mặt điều khiển 3D | Đã xuất 2 PNG 300 DPI | Sẵn sàng |
 | **Visualization** | [`src/ftl26/visualization/plot_benchmarks.py`](../src/ftl26/visualization/plot_benchmarks.py) | Vẽ biểu đồ đối chứng KPI | Đã xuất 2 PNG 300 DPI | Sẵn sàng |
 | **CI/CD** | [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) | Tự động chạy `flake8` & `pytest` | `flake8` (0 lỗi), `pytest` (10/10) | Sẵn sàng |
+

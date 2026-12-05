@@ -8,3 +8,4 @@ scenario_id,flow_L1_veh_per_hour,flow_L2_veh_per_hour,flow_L3_veh_per_hour,flow_
 7,4272,200,400,300,50,40,Near Saturation
 8,2868,200,400,300,50,40,Medium-High
 9,4590,200,400,300,50,40,Peak Congestion
+

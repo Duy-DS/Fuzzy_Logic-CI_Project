@@ -15,3 +15,4 @@ def load_yaml_config(relative_path: str, config_path: Optional[Path] = None) -> 
     target = Path(config_path) if config_path is not None else get_project_root() / relative_path
     with target.open("r", encoding="utf-8") as handle:
         return yaml.safe_load(handle)
+

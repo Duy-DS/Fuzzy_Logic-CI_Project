@@ -72,3 +72,4 @@ rules:
   - { arrival: TMY, queue: S, output: L }
   - { arrival: TMY, queue: M, output: L }
   - { arrival: TMY, queue: L, output: M }
+

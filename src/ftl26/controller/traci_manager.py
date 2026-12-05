@@ -72,3 +72,4 @@ class TraCIManager:
             self._traci.close()
         except Exception:
             pass
+

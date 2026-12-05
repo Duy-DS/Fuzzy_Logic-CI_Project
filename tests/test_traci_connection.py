@@ -20,3 +20,4 @@ def test_sumo_home_and_traci_import() -> None:
 
     assert hasattr(traci, "start")
     assert hasattr(traci, "trafficlight")
+
