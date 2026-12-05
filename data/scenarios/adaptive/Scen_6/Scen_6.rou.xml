@@ -1,0 +1,28 @@
+<routes>
+    <vType id="car_standard" accel="0.8" decel="4.5" sigma="0.5" length="5" maxSpeed="70"/>
+
+    <vTypeDistribution id="mixed_traffic">
+        <vType id="car" vClass="passenger" length="5" accel="0.8" decel="4.5" maxSpeed="20" probability="0.70"/>
+        <vType id="moto" vClass="motorcycle" length="2" accel="1.2" decel="6.0" maxSpeed="20" probability="0.20"/>
+        <vType id="bus" vClass="bus" length="12" accel="0.4" decel="3.0" maxSpeed="15" probability="0.10"/>
+    </vTypeDistribution>
+
+    <routeDistribution id="route_dist_L1">
+        <route id="L1_straight" edges="edge_L1_in edge_L1_out" probability="0.70"/>
+        <route id="L1_right" edges="edge_L1_in edge_L3_out" probability="0.15"/>
+        <route id="L1_left" edges="edge_L1_in edge_L4_out" probability="0.15"/>
+    </routeDistribution>
+
+    <flow id="flow_L1_KB6" type="mixed_traffic" begin="0" end="3600" vehsPerHour="588" route="route_dist_L1" departLane="best"/>
+    <flow id="flow_L2" type="mixed_traffic" begin="0" end="3600" vehsPerHour="200" from="edge_L2_in" to="edge_L2_out" departLane="best"/>
+    <flow id="flow_L3" type="mixed_traffic" begin="0" end="3600" vehsPerHour="400" from="edge_L3_in" to="edge_L3_out" departLane="best"/>
+    <flow id="flow_L4" type="mixed_traffic" begin="0" end="3600" vehsPerHour="300" from="edge_L4_in" to="edge_L4_out" departLane="best"/>
+
+    <personFlow id="pedestrian_cross_1" begin="0" end="3600" personsPerHour="50">
+        <walk from="edge_L1_in" to="edge_L2_out"/>
+    </personFlow>
+
+    <personFlow id="pedestrian_cross_2" begin="0" end="3600" personsPerHour="40">
+        <walk from="edge_L3_in" to="edge_L4_out"/>
+    </personFlow>
+</routes>

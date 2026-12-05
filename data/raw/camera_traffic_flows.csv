@@ -1,0 +1,11 @@
+scenario_id,flow_L1_veh_per_hour,flow_L2_veh_per_hour,flow_L3_veh_per_hour,flow_L4_veh_per_hour,ped_cross_1_per_hour,ped_cross_2_per_hour,regime
+1,0,200,400,300,50,40,Zero L1
+2,24,200,400,300,50,40,Very Low
+3,3804,200,400,300,50,40,Heavy
+4,1068,200,400,300,50,40,Moderate
+5,3360,200,400,300,50,40,High
+6,588,200,400,300,50,40,Low-Moderate
+7,4272,200,400,300,50,40,Near Saturation
+8,2868,200,400,300,50,40,Medium-High
+9,4590,200,400,300,50,40,Peak Congestion
+

@@ -1,0 +1,49 @@
+# FTL26 - SUMO Simulation & Network Configuration
+
+project:
+  code: "FTL26"
+  name: "Adaptive Traffic Signal Control System via Mamdani Fuzzy Logic & SUMO"
+
+network:
+  net_file: "sumo_networks/cross.net.xml"
+  additional_file: "sumo_networks/addition.add.xml"
+  tls_id: "clusterJ5_J7_J8"
+  main_green_phase_index: 0
+  arrival_edge: "edge_L1_in"
+  queue_edges:
+    - "edge_L3_in"
+    - "edge_L4_in"
+  static_cycle_seconds: 60
+
+simulation:
+  begin: 0
+  end: 3600
+  use_gui: false
+  scenarios_dir:
+    adaptive: "data/scenarios/adaptive"
+    static: "data/scenarios/baseline_static"
+  results_logs_dir:
+    adaptive: "results/logs/adaptive"
+    static: "results/logs/baseline_static"
+  metrics_summary_csv: "results/metrics_summary.csv"
+
+# Fixed cross-street & pedestrian demand across all 9 scenarios
+fixed_demand:
+  flow_L2_veh_per_hour: 200
+  flow_L3_veh_per_hour: 400
+  flow_L4_veh_per_hour: 300
+  pedestrian_cross_1_per_hour: 50
+  pedestrian_cross_2_per_hour: 40
+
+# 9 experimental scenarios (primary artery L1 flow in veh/h)
+scenarios:
+  - { id: 1, flow_L1: 0,    label: "Scenario 1 (Zero L1)" }
+  - { id: 2, flow_L1: 24,   label: "Scenario 2 (Very Low)" }
+  - { id: 3, flow_L1: 3804, label: "Scenario 3 (Heavy)" }
+  - { id: 4, flow_L1: 1068, label: "Scenario 4 (Moderate)" }
+  - { id: 5, flow_L1: 3360, label: "Scenario 5 (High)" }
+  - { id: 6, flow_L1: 588,  label: "Scenario 6 (Low-Moderate)" }
+  - { id: 7, flow_L1: 4272, label: "Scenario 7 (Near Saturation)" }
+  - { id: 8, flow_L1: 2868, label: "Scenario 8 (Medium-High)" }
+  - { id: 9, flow_L1: 4590, label: "Scenario 9 (Peak Congestion)" }
+

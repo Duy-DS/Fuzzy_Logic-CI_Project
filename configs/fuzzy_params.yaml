@@ -1,0 +1,75 @@
+# FTL26 - Mamdani Fuzzy Logic Controller Parameters
+# Preserves exact universe of discourse, triangular membership functions, and 3x3 rule matrix.
+
+defuzzification: centroid
+
+variables:
+  arrival:
+    description: "Number of approaching vehicles on primary artery (edge_L1_in)"
+    min: 0
+    max: 80
+    step: 1
+    membership_functions:
+      F:
+        label: "Few (It)"
+        type: trimf
+        vertices: [0, 0, 40]
+      MY:
+        label: "Medium (Trung binh)"
+        type: trimf
+        vertices: [20, 40, 60]
+      TMY:
+        label: "Too Many (Nhieu)"
+        type: trimf
+        vertices: [40, 80, 80]
+
+  queue:
+    description: "Total halting vehicles on cross-street approaches (edge_L3_in + edge_L4_in)"
+    min: 0
+    max: 45
+    step: 0.5
+    membership_functions:
+      S:
+        label: "Short (Ngan)"
+        type: trimf
+        vertices: [0, 0, 22.5]
+      M:
+        label: "Medium (Trung binh)"
+        type: trimf
+        vertices: [10, 22.5, 35]
+      L:
+        label: "Long (Dai)"
+        type: trimf
+        vertices: [22.5, 45, 45]
+
+  green_duration:
+    description: "Allocated green phase duration in seconds"
+    min: 0
+    max: 60
+    step: 1
+    membership_functions:
+      S:
+        label: "Short (Ngan)"
+        type: trimf
+        vertices: [0, 0, 30]
+      M:
+        label: "Medium (Trung binh)"
+        type: trimf
+        vertices: [15, 30, 45]
+      L:
+        label: "Long (Dai)"
+        type: trimf
+        vertices: [30, 60, 60]
+
+# 3x3 Mamdani Rule Matrix: [arrival_term, queue_term, green_duration_term]
+rules:
+  - { arrival: F,   queue: S, output: S }
+  - { arrival: F,   queue: M, output: S }
+  - { arrival: F,   queue: L, output: S }
+  - { arrival: MY,  queue: S, output: M }
+  - { arrival: MY,  queue: M, output: M }
+  - { arrival: MY,  queue: L, output: S }
+  - { arrival: TMY, queue: S, output: L }
+  - { arrival: TMY, queue: M, output: L }
+  - { arrival: TMY, queue: L, output: M }
+
